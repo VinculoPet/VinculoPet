@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../services/auth_service.dart';
+
 import 'admin_animais_screen.dart';
+import 'admin_noticias_screen.dart';
 
 class AdminHomeScreen extends StatelessWidget {
   const AdminHomeScreen({super.key});
@@ -34,12 +36,16 @@ class AdminHomeScreen extends StatelessWidget {
               ),
             ),
           ),
-          const Card(
+          Card(
             child: ListTile(
-              enabled: false,
-              leading: Icon(Icons.newspaper),
-              title: Text('Gerenciar notícias'),
-              subtitle: Text('Em breve'),
+              leading: const Icon(Icons.newspaper),
+              title: const Text('Gerenciar notícias'),
+              subtitle: const Text('Publicar, editar e remover'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AdminNoticiasScreen()),
+              ),
             ),
           ),
         ],
