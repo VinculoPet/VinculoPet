@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../../services/auth_service.dart';
+import 'admin_animais_screen.dart';
 
 class AdminHomeScreen extends StatelessWidget {
   const AdminHomeScreen({super.key});
@@ -17,8 +19,30 @@ class AdminHomeScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: const Center(
-        child: Text('Aqui entrarão o gerenciamento de animais e notícias.'),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.pets),
+              title: const Text('Gerenciar animais'),
+              subtitle: const Text('Cadastrar, editar e remover'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AdminAnimaisScreen()),
+              ),
+            ),
+          ),
+          const Card(
+            child: ListTile(
+              enabled: false,
+              leading: Icon(Icons.newspaper),
+              title: Text('Gerenciar notícias'),
+              subtitle: Text('Em breve'),
+            ),
+          ),
+        ],
       ),
     );
   }
