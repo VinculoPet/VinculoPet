@@ -18,6 +18,22 @@ class AnimalService {
       descricao: 'Calma e carinhosa.',
       fotoUrl: 'https://placekitten.com/400/300',
     ),
+    const Animal(
+      id: '3',
+      nome: 'Thor',
+      especie: 'Cachorro',
+      idadeAnos: 4,
+      descricao: 'Grande, mas muito tranquilo.',
+      fotoUrl: 'https://placedog.net/400/300?id=3',
+    ),
+    const Animal(
+      id: '4',
+      nome: 'Luna',
+      especie: 'Gato',
+      idadeAnos: 3,
+      descricao: 'Adora colo e dormir ao sol.',
+      fotoUrl: 'https://placedog.net/400/300?id=4',
+    ),
   ];
 
   Future<List<Animal>> listar() async => List.unmodifiable(_animais);
