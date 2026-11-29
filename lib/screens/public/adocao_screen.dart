@@ -4,6 +4,8 @@ import '../../models/animal.dart';
 import '../../services/animal_service.dart';
 import '../../widgets/animal_card.dart';
 
+import '../../theme/app_theme.dart';
+
 class AdocaoScreen extends StatefulWidget {
   const AdocaoScreen({super.key});
 
@@ -27,15 +29,25 @@ class _AdocaoScreenState extends State<AdocaoScreen> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           child: Wrap(
             spacing: 8,
             children: [
-              for (final opcao in [null, 'Cachorro', 'Gato'])
+              for (final opcao in const [
+                (valor: null, rotulo: 'Todos'),
+                (valor: 'Cachorro', rotulo: 'Cães'),
+                (valor: 'Gato', rotulo: 'Gatos'),
+              ])
                 ChoiceChip(
-                  label: Text(opcao ?? 'Todos'),
-                  selected: _filtro == opcao,
-                  onSelected: (_) => setState(() => _filtro = opcao),
+                  label: Text(opcao.rotulo),
+                  labelStyle: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: _filtro == opcao.valor
+                        ? Colors.white
+                        : AppColors.verdeEscuro,
+                  ),
+                  selected: _filtro == opcao.valor,
+                  onSelected: (_) => setState(() => _filtro = opcao.valor),
                 ),
             ],
           ),

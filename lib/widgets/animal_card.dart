@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+
 import '../models/animal.dart';
+
+import '../theme/app_theme.dart';
 
 class AnimalCard extends StatelessWidget {
   final Animal animal;
@@ -9,6 +12,8 @@ class AnimalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -21,23 +26,32 @@ class AnimalCard extends StatelessWidget {
                 animal.fotoUrl,
                 width: double.infinity,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) =>
-                    const Center(child: Icon(Icons.pets, size: 48)),
+                errorBuilder: (_, __, ___) => Container(
+                  color: AppColors.verdeClaro,
+                  child: const Center(
+                    child: Icon(Icons.pets, size: 48, color: AppColors.verde),
+                  ),
+                ),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     animal.nome,
-                    style: Theme.of(context).textTheme.titleMedium,
+                    style: tema.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
+                  const SizedBox(height: 2),
                   Text(
                     '${animal.especie} • ${animal.idadeAnos} '
                     '${animal.idadeAnos == 1 ? 'ano' : 'anos'}',
-                    style: Theme.of(context).textTheme.bodySmall,
+                    style: tema.textTheme.bodySmall?.copyWith(
+                      color: AppColors.verdeEscuro.withValues(alpha: 0.65),
+                    ),
                   ),
                 ],
               ),
