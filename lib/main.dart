@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'screens/public/adocao_screen.dart';
+import 'screens/public/lar_temporario_screen.dart';
 import 'screens/public/doacao_screen.dart';
 import 'screens/public/noticias_screen.dart';
 
@@ -42,7 +43,12 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _indice = 0;
 
-  final _telas = const [AdocaoScreen(), DoacaoScreen(), NoticiasScreen()];
+  final _telas = const [
+    AdocaoScreen(),
+    LarTemporarioScreen(),
+    DoacaoScreen(),
+    NoticiasScreen(),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -80,8 +86,9 @@ class _HomeShellState extends State<HomeShell> {
         selectedIndex: _indice,
         onDestinationSelected: (i) => setState(() => _indice = i),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.pets), label: 'Adoção'),
-          NavigationDestination(icon: Icon(Icons.favorite), label: 'Doar'),
+          NavigationDestination(icon: Icon(Icons.pets), label: 'Adotar'),
+          NavigationDestination(icon: Icon(Icons.home), label: 'Lar Temp.'),
+          NavigationDestination(icon: Icon(Icons.favorite), label: 'Doações'),
           NavigationDestination(icon: Icon(Icons.newspaper), label: 'Notícias'),
         ],
       ),

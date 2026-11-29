@@ -1,79 +1,51 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../../models/inscricao_lar.dart';
-import '../../services/inscricao_service.dart';
 
-class DoacaoScreen extends StatefulWidget {
+import '../../theme/app_theme.dart';
+
+class DoacaoScreen extends StatelessWidget {
   const DoacaoScreen({super.key});
 
-  @override
-  State<DoacaoScreen> createState() => _DoacaoScreenState();
-}
+  // Valores de exemplo: troque pelos reais da sua ONG.
+  static const _chavesPix = [
+    (tipo: 'CNPJ', valor: '12.345.678/0001-90'),
+    (tipo: 'E-mail', valor: 'contato@suaong.org.br'),
+  ];
+  static const _arrecadado = 3200.0;
+  static const _meta = 5000.0;
 
-class _DoacaoScreenState extends State<DoacaoScreen> {
-  static const _chavePix = 'contato@suaong.org.br'; // troque pela chave real
+  static const _opcoes = [
+    (
+      icone: Icons.restaurant,
+      titulo: 'Ração',
+      valor: 'R\$ 25',
+      descricao: 'Alimenta um de nossos cães ou gatos por 15 dias inteiros.',
+    ),
+    (
+      icone: Icons.medical_services,
+      titulo: 'Veterinário',
+      valor: 'R\$ 50',
+      descricao: 'Ajuda no custo de vacinas, consultas e medicamentos vitais.',
+    ),
+    (
+      icone: Icons.shield,
+      titulo: 'Resgate',
+      valor: 'R\$ 100',
+      descricao: 'Financia resgates de animais em situações extremas.',
+    ),
+  ];
 
-  final _formKey = GlobalKey<FormState>();
-  final _service = InscricaoService();
-
-  final _nomeCtrl = TextEditingController();
-  final _telefoneCtrl = TextEditingController();
-  final _emailCtrl = TextEditingController();
-  final _cidadeCtrl = TextEditingController();
-  final _obsCtrl = TextEditingController();
-
-  String _tipoAnimal = 'Qualquer';
-  bool _enviando = false;
-
-  @override
-  void dispose() {
-    _nomeCtrl.dispose();
-    _telefoneCtrl.dispose();
-    _emailCtrl.dispose();
-    _cidadeCtrl.dispose();
-    _obsCtrl.dispose();
-    super.dispose();
-  }
-
-  Future<void> _copiarPix() async {
-    await Clipboard.setData(const ClipboardData(text: _chavePix));
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Chave PIX copiada!')),
-    );
-  }
-
-  Future<void> _enviar() async {
-    if (!_formKey.currentState!.validate()) return;
-
-    setState(() => _enviando = true);
-    await _service.enviar(InscricaoLar(
-      nome: _nomeCtrl.text.trim(),
-      telefone: _telefoneCtrl.text.trim(),
-      email: _emailCtrl.text.trim(),
-      cidade: _cidadeCtrl.text.trim(),
-      tipoAnimal: _tipoAnimal,
-      observacoes: _obsCtrl.text.trim(),
-    ));
-    if (!mounted) return;
-
-    setState(() => _enviando = false);
-    _formKey.currentState!.reset();
-    _nomeCtrl.clear();
-    _telefoneCtrl.clear();
-    _emailCtrl.clear();
-    _cidadeCtrl.clear();
-    _obsCtrl.clear();
-    setState(() => _tipoAnimal = 'Qualquer');
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Inscrição enviada! Entraremos em contato.')),
-    );
+  Future<void> _copiarPix(BuildContext context, String chave) async {
+    await Clipboard.setData(ClipboardData(text: chave));
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Chave PIX copiada!')));
   }
 
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
+    final progresso = _arrecadado / _meta;
 
     return Center(
       child: ConstrainedBox(
@@ -81,135 +53,170 @@ class _DoacaoScreenState extends State<DoacaoScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            // ---- Doações ----
-            Text('Faça uma doação', style: tema.textTheme.headlineSmall),
-            const SizedBox(height: 8),
-            const Text(
-              'Sua ajuda custeia ração, vacinas, castrações e tratamentos '
-              'dos animais resgatados.',
-            ),
-            const SizedBox(height: 12),
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.pix),
-                title: const Text('Chave PIX'),
-                subtitle: const Text(_chavePix),
-                trailing: IconButton(
-                  icon: const Icon(Icons.copy),
-                  tooltip: 'Copiar',
-                  onPressed: _copiarPix,
-                ),
+            Text(
+              'Ajude Nossos Peludos',
+              style: tema.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w800,
               ),
             ),
-            const SizedBox(height: 32),
-
-            // ---- Lar temporário ----
-            Text('Seja um lar temporário', style: tema.textTheme.headlineSmall),
             const SizedBox(height: 8),
             const Text(
-              'Acolha um animal por um período até ele encontrar uma família. '
-              'A ONG ajuda com ração e cuidados veterinários.',
+              'Sua generosidade garante ração, cuidados médicos e carinho '
+              'aos resgatados.',
             ),
             const SizedBox(height: 16),
-            Form(
-              key: _formKey,
+
+            // Meta da campanha
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppColors.verdeClaro,
+                borderRadius: BorderRadius.circular(20),
+              ),
               child: Column(
                 children: [
-                  TextFormField(
-                    controller: _nomeCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Nome completo',
-                      border: OutlineInputBorder(),
-                    ),
-                    textInputAction: TextInputAction.next,
-                    validator: (v) => (v == null || v.trim().length < 3)
-                        ? 'Informe seu nome'
-                        : null,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Meta da Campanha',
+                        style: tema.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        '${(progresso * 100).round()}% concluído',
+                        style: tema.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.verde,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _telefoneCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Telefone / WhatsApp',
-                      border: OutlineInputBorder(),
+                  const SizedBox(height: 10),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: LinearProgressIndicator(
+                      value: progresso,
+                      minHeight: 10,
+                      color: AppColors.verde,
+                      backgroundColor: Colors.white,
                     ),
-                    keyboardType: TextInputType.phone,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    textInputAction: TextInputAction.next,
-                    validator: (v) {
-                      final digitos = v?.trim() ?? '';
-                      return (digitos.length < 10 || digitos.length > 11)
-                          ? 'Informe DDD + número'
-                          : null;
-                    },
                   ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _emailCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'E-mail',
-                      border: OutlineInputBorder(),
-                    ),
-                    keyboardType: TextInputType.emailAddress,
-                    textInputAction: TextInputAction.next,
-                    validator: (v) {
-                      final email = v?.trim() ?? '';
-                      final valido =
-                          RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email);
-                      return valido ? null : 'E-mail inválido';
-                    },
-                  ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _cidadeCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Cidade',
-                      border: OutlineInputBorder(),
-                    ),
-                    textInputAction: TextInputAction.next,
-                    validator: (v) => (v == null || v.trim().isEmpty)
-                        ? 'Informe sua cidade'
-                        : null,
-                  ),
-                  const SizedBox(height: 12),
-                  DropdownButtonFormField<String>(
-                    value: _tipoAnimal,
-                    decoration: const InputDecoration(
-                      labelText: 'Qual animal pode acolher?',
-                      border: OutlineInputBorder(),
-                    ),
-                    items: const ['Qualquer', 'Cachorro', 'Gato']
-                        .map((t) => DropdownMenuItem(value: t, child: Text(t)))
-                        .toList(),
-                    onChanged: (v) => setState(() => _tipoAnimal = v!),
-                  ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _obsCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Observações (opcional)',
-                      helperText: 'Ex.: tenho quintal, já tenho outros pets...',
-                      border: OutlineInputBorder(),
-                    ),
-                    maxLines: 3,
-                  ),
-                  const SizedBox(height: 16),
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton(
-                      onPressed: _enviando ? null : _enviar,
-                      child: _enviando
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Text('Enviar inscrição'),
-                    ),
+                  const SizedBox(height: 8),
+                  const Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('Arrecadado: R\$ 3.200'),
+                      Text(
+                        'Meta: R\$ 5.000',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
+            const SizedBox(height: 16),
+
+            // Opções de doação
+            for (final o in _opcoes) ...[
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          color: AppColors.verdeClaro,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(o.icone, color: AppColors.verde),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  o.titulo,
+                                  style: tema.textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                                Text(
+                                  o.valor,
+                                  style: tema.textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.laranja,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 2),
+                            Text(o.descricao, style: tema.textTheme.bodySmall),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
+
+            const SizedBox(height: 8),
+            Text(
+              'Outras Formas de Doar',
+              style: tema.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 12),
+
+            // PIX
+            // PIX
+            for (final c in _chavesPix) ...[
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'CHAVE ${c.tipo.toUpperCase()} PIX',
+                        style: tema.textTheme.labelSmall,
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        c.valor,
+                        style: tema.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      FilledButton.tonalIcon(
+                        onPressed: () => _copiarPix(context, c.valor),
+                        icon: const Icon(Icons.copy),
+                        label: const Text('Copiar Chave PIX'),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppColors.verdeClaro,
+                          foregroundColor: AppColors.verde,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
+            const SizedBox(height: 12),
             const SizedBox(height: 24),
           ],
         ),
