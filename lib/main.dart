@@ -10,6 +10,8 @@ import 'firebase_options.dart';
 
 import 'screens/admin/admin_gate.dart';
 
+import 'theme/app_theme.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -24,7 +26,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Vinculo Pet',
-      theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
+      theme: AppTheme.light,
       home: const HomeShell(),
     );
   }
@@ -46,7 +48,20 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ONG Patas Amigas'),
+        title: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: AppColors.laranja,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(Icons.pets, color: Colors.white, size: 20),
+            ),
+            const SizedBox(width: 12),
+            const Text('Vinculo Pet'),
+          ],
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.admin_panel_settings),
