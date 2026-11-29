@@ -8,4 +8,13 @@ class InscricaoService {
         ...i.toMap(),
         'criadoEm': FieldValue.serverTimestamp(),
       });
+
+  Stream<List<InscricaoLar>> observar() =>
+      _col.orderBy('criadoEm', descending: true).snapshots().map(
+            (snap) => snap.docs
+                .map((d) => InscricaoLar.fromMap(d.id, d.data()))
+                .toList(),
+          );
+
+  Future<void> remover(String id) => _col.doc(id).delete();
 }

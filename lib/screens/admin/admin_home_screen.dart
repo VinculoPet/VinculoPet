@@ -4,6 +4,7 @@ import '../../services/auth_service.dart';
 
 import 'admin_animais_screen.dart';
 import 'admin_noticias_screen.dart';
+import 'admin_inscricoes_screen.dart';
 
 class AdminHomeScreen extends StatelessWidget {
   const AdminHomeScreen({super.key});
@@ -45,6 +46,20 @@ class AdminHomeScreen extends StatelessWidget {
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const AdminNoticiasScreen()),
+              ),
+            ),
+          ),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.home),
+              title: const Text('Inscrições de lar temporário'),
+              subtitle: const Text('Ver e remover inscrições recebidas'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const AdminInscricoesScreen(),
+                ),
               ),
             ),
           ),

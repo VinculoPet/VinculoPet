@@ -22,7 +22,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'ONG Patas Amigas',
+      debugShowCheckedModeBanner: false,
+      title: 'Vinculo Pet',
       theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
       home: const HomeShell(),
     );
