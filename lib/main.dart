@@ -5,13 +5,14 @@ import 'screens/public/doacao_screen.dart';
 import 'screens/public/noticias_screen.dart';
 
 import 'package:firebase_core/firebase_core.dart';
+
 import 'firebase_options.dart';
+
+import 'screens/admin/admin_gate.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
@@ -22,10 +23,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'ONG Patas Amigas',
-      theme: ThemeData(
-        colorSchemeSeed: Colors.teal,
-        useMaterial3: true,
-      ),
+      theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
       home: const HomeShell(),
     );
   }
@@ -41,11 +39,7 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _indice = 0;
 
-  final _telas = const [
-    AdocaoScreen(),
-    DoacaoScreen(),
-    NoticiasScreen(),
-  ];
+  final _telas = const [AdocaoScreen(), DoacaoScreen(), NoticiasScreen()];
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +51,10 @@ class _HomeShellState extends State<HomeShell> {
             icon: const Icon(Icons.admin_panel_settings),
             tooltip: 'Área do administrador',
             onPressed: () {
-              // vai abrir o login na etapa do login
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AdminGate()),
+              );
             },
           ),
         ],
