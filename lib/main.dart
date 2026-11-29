@@ -1,9 +1,19 @@
 import 'package:flutter/material.dart';
+
 import 'screens/public/adocao_screen.dart';
 import 'screens/public/doacao_screen.dart';
 import 'screens/public/noticias_screen.dart';
 
-void main() => runApp(const MyApp());
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  runApp(const MyApp());
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});

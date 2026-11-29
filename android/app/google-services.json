@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "395121558799",
+    "project_id": "vinculopet-9c25a",
+    "storage_bucket": "vinculopet-9c25a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:395121558799:android:f6533a4648b9228cfe2a7a",
+        "android_client_info": {
+          "package_name": "com.example.vinculo_pet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCv5mv_V9jNrcEqf5dILhSDuPM241A2mko"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
