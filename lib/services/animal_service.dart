@@ -1,40 +1,15 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/animal.dart';
 
 class AnimalService {
-  final List<Animal> _animais = [
-    const Animal(
-      id: '1',
-      nome: 'Rex',
-      especie: 'Cachorro',
-      idadeAnos: 2,
-      descricao: 'Dócil e brincalhão.',
-      fotoUrl: 'https://placedog.net/400/300?id=1',
-    ),
-    const Animal(
-      id: '2',
-      nome: 'Mia',
-      especie: 'Gato',
-      idadeAnos: 1,
-      descricao: 'Calma e carinhosa.',
-      fotoUrl: 'https://placekitten.com/400/300',
-    ),
-    const Animal(
-      id: '3',
-      nome: 'Thor',
-      especie: 'Cachorro',
-      idadeAnos: 4,
-      descricao: 'Grande, mas muito tranquilo.',
-      fotoUrl: 'https://placedog.net/400/300?id=3',
-    ),
-    const Animal(
-      id: '4',
-      nome: 'Luna',
-      especie: 'Gato',
-      idadeAnos: 3,
-      descricao: 'Adora colo e dormir ao sol.',
-      fotoUrl: 'https://placedog.net/400/300?id=4',
-    ),
-  ];
+  final _col = FirebaseFirestore.instance.collection('animais');
 
-  Future<List<Animal>> listar() async => List.unmodifiable(_animais);
+  Future<List<Animal>> listar() async {
+    final snap = await _col.get();
+    return snap.docs.map((d) => Animal.fromMap(d.id, d.data())).toList();
+  }
+
+  Future<void> adicionar(Animal a) => _col.add(a.toMap());
+  Future<void> atualizar(Animal a) => _col.doc(a.id).update(a.toMap());
+  Future<void> remover(String id) => _col.doc(id).delete();
 }
