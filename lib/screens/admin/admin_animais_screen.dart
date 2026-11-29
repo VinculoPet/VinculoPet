@@ -13,26 +13,19 @@ class AdminAnimaisScreen extends StatefulWidget {
 
 class _AdminAnimaisScreenState extends State<AdminAnimaisScreen> {
   final _service = AnimalService();
-  late Future<List<Animal>> _futuroAnimais;
+  late final Stream<List<Animal>> _animais$;
 
   @override
   void initState() {
     super.initState();
-    _futuroAnimais = _service.listar();
-  }
-
-  void _recarregar() {
-    setState(() {
-      _futuroAnimais = _service.listar();
-    });
+    _animais$ = _service.observar();
   }
 
   Future<void> _abrirFormulario([Animal? animal]) async {
-    final alterou = await Navigator.push<bool>(
+    await Navigator.push<bool>(
       context,
       MaterialPageRoute(builder: (_) => AnimalFormScreen(animal: animal)),
     );
-    if (alterou == true) _recarregar();
   }
 
   Future<void> _confirmarRemocao(Animal animal) async {
@@ -58,7 +51,6 @@ class _AdminAnimaisScreenState extends State<AdminAnimaisScreen> {
     try {
       await _service.remover(animal.id);
       if (!mounted) return;
-      _recarregar();
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text('${animal.nome} removido.')));
     } catch (e) {
@@ -77,8 +69,8 @@ class _AdminAnimaisScreenState extends State<AdminAnimaisScreen> {
         icon: const Icon(Icons.add),
         label: const Text('Novo animal'),
       ),
-      body: FutureBuilder<List<Animal>>(
-        future: _futuroAnimais,
+      body: StreamBuilder<List<Animal>>(
+        stream: _animais$,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());

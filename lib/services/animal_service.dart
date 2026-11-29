@@ -4,6 +4,11 @@ import '../models/animal.dart';
 class AnimalService {
   final _col = FirebaseFirestore.instance.collection('animais');
 
+  Stream<List<Animal>> observar() => _col.snapshots().map(
+      (snap) =>
+          snap.docs.map((d) => Animal.fromMap(d.id, d.data())).toList(),
+    );
+
   Future<List<Animal>> listar() async {
     final snap = await _col.get();
     return snap.docs.map((d) => Animal.fromMap(d.id, d.data())).toList();

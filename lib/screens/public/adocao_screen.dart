@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../models/animal.dart';
 import '../../services/animal_service.dart';
 import '../../widgets/animal_card.dart';
@@ -12,13 +13,13 @@ class AdocaoScreen extends StatefulWidget {
 
 class _AdocaoScreenState extends State<AdocaoScreen> {
   final _service = AnimalService();
-  late Future<List<Animal>> _futuroAnimais;
+  late final Stream<List<Animal>> _animais$;
   String? _filtro; // null = todos
 
   @override
   void initState() {
     super.initState();
-    _futuroAnimais = _service.listar();
+    _animais$ = _service.observar();
   }
 
   @override
@@ -40,8 +41,8 @@ class _AdocaoScreenState extends State<AdocaoScreen> {
           ),
         ),
         Expanded(
-          child: FutureBuilder<List<Animal>>(
-            future: _futuroAnimais,
+          child: StreamBuilder<List<Animal>>(
+            stream: _animais$,
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return const Center(child: CircularProgressIndicator());

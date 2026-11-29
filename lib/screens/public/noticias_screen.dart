@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../models/noticia.dart';
 import '../../services/noticia_service.dart';
 
@@ -11,12 +12,12 @@ class NoticiasScreen extends StatefulWidget {
 
 class _NoticiasScreenState extends State<NoticiasScreen> {
   final _service = NoticiaService();
-  late Future<List<Noticia>> _futuroNoticias;
+  late final Stream<List<Noticia>> _noticias$;
 
   @override
   void initState() {
     super.initState();
-    _futuroNoticias = _service.listar();
+    _noticias$ = _service.observar();
   }
 
   String _formatarData(DateTime d) =>
@@ -37,8 +38,10 @@ class _NoticiasScreenState extends State<NoticiasScreen> {
           children: [
             Text(n.titulo, style: Theme.of(context).textTheme.headlineSmall),
             const SizedBox(height: 8),
-            Text('${n.tipo} • ${_formatarData(n.data)}',
-                style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              '${n.tipo} • ${_formatarData(n.data)}',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
             const SizedBox(height: 16),
             Text(n.conteudo),
           ],
@@ -49,8 +52,8 @@ class _NoticiasScreenState extends State<NoticiasScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<List<Noticia>>(
-      future: _futuroNoticias,
+    return StreamBuilder<List<Noticia>>(
+      stream: _noticias$,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(child: CircularProgressIndicator());
@@ -87,13 +90,17 @@ class _NoticiasScreenState extends State<NoticiasScreen> {
                                 visualDensity: VisualDensity.compact,
                               ),
                               const Spacer(),
-                              Text(_formatarData(n.data),
-                                  style: Theme.of(context).textTheme.bodySmall),
+                              Text(
+                                _formatarData(n.data),
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
                             ],
                           ),
                           const SizedBox(height: 8),
-                          Text(n.titulo,
-                              style: Theme.of(context).textTheme.titleMedium),
+                          Text(
+                            n.titulo,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
                           const SizedBox(height: 4),
                           Text(n.resumo),
                         ],
