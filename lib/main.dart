@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screens/public/adocao_screen.dart';
+import 'screens/public/doacao_screen.dart';
 
 void main() => runApp(const MyApp());
 
@@ -31,7 +32,7 @@ class _HomeShellState extends State<HomeShell> {
 
   final _telas = const [
     AdocaoScreen(),
-    Center(child: Text('Doações e Lar Temporário')),
+    DoacaoScreen(),
     Center(child: Text('Notícias')),
   ];
 
