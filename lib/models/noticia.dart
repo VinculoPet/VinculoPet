@@ -7,6 +7,7 @@ class Noticia {
   final String conteudo;
   final String tipo; // 'Adoção', 'Castração', 'Evento' ou 'Aviso'
   final DateTime data;
+  final String imagemUrl; // pode ficar vazio
 
   const Noticia({
     required this.id,
@@ -15,6 +16,7 @@ class Noticia {
     required this.conteudo,
     required this.tipo,
     required this.data,
+    this.imagemUrl = '',
   });
 
   factory Noticia.fromMap(String id, Map<String, dynamic> map) => Noticia(
@@ -24,6 +26,7 @@ class Noticia {
     conteudo: map['conteudo'] ?? '',
     tipo: map['tipo'] ?? 'Aviso',
     data: (map['data'] as Timestamp?)?.toDate() ?? DateTime.now(),
+    imagemUrl: map['imagemUrl'] ?? '',
   );
 
   Map<String, dynamic> toMap() => {
@@ -32,5 +35,6 @@ class Noticia {
     'conteudo': conteudo,
     'tipo': tipo,
     'data': Timestamp.fromDate(data),
+    'imagemUrl': imagemUrl,
   };
 }

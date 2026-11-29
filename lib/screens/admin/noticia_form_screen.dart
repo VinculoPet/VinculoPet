@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../models/noticia.dart';
 import '../../services/noticia_service.dart';
 
@@ -20,6 +21,7 @@ class _NoticiaFormScreenState extends State<NoticiaFormScreen> {
   late final TextEditingController _tituloCtrl;
   late final TextEditingController _resumoCtrl;
   late final TextEditingController _conteudoCtrl;
+  late final TextEditingController _imagemCtrl;
   late String _tipo;
   late DateTime _data;
   bool _salvando = false;
@@ -33,6 +35,7 @@ class _NoticiaFormScreenState extends State<NoticiaFormScreen> {
     _tituloCtrl = TextEditingController(text: n?.titulo ?? '');
     _resumoCtrl = TextEditingController(text: n?.resumo ?? '');
     _conteudoCtrl = TextEditingController(text: n?.conteudo ?? '');
+    _imagemCtrl = TextEditingController(text: n?.imagemUrl ?? '');
     _tipo = n?.tipo ?? _tipos.first;
     _data = n?.data ?? DateTime.now();
   }
@@ -42,6 +45,7 @@ class _NoticiaFormScreenState extends State<NoticiaFormScreen> {
     _tituloCtrl.dispose();
     _resumoCtrl.dispose();
     _conteudoCtrl.dispose();
+    _imagemCtrl.dispose();
     super.dispose();
   }
 
@@ -77,6 +81,7 @@ class _NoticiaFormScreenState extends State<NoticiaFormScreen> {
       conteudo: _conteudoCtrl.text.trim(),
       tipo: _tipo,
       data: _data,
+      imagemUrl: _imagemCtrl.text.trim(),
     );
 
     try {
@@ -92,9 +97,8 @@ class _NoticiaFormScreenState extends State<NoticiaFormScreen> {
       setState(() {
         _salvando = false;
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Erro ao salvar: $e')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Erro ao salvar: $e')));
     }
   }
 
@@ -133,8 +137,9 @@ class _NoticiaFormScreenState extends State<NoticiaFormScreen> {
                         border: OutlineInputBorder(),
                       ),
                       items: _tipos
-                          .map((t) =>
-                              DropdownMenuItem(value: t, child: Text(t)))
+                          .map(
+                            (t) => DropdownMenuItem(value: t, child: Text(t)),
+                          )
                           .toList(),
                       onChanged: (v) {
                         setState(() {
@@ -181,6 +186,15 @@ class _NoticiaFormScreenState extends State<NoticiaFormScreen> {
                           ? 'Informe o conteúdo (mínimo 10 caracteres)'
                           : null,
                     ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: _imagemCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'URL da imagem (opcional)',
+                        helperText: 'Link direto para a imagem (https://...)',
+                      ),
+                      keyboardType: TextInputType.url,
+                    ),
                     const SizedBox(height: 16),
                     SizedBox(
                       width: double.infinity,
@@ -190,10 +204,13 @@ class _NoticiaFormScreenState extends State<NoticiaFormScreen> {
                             ? const SizedBox(
                                 height: 20,
                                 width: 20,
-                                child:
-                                    CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
                               )
-                            : Text(_editando ? 'Salvar alterações' : 'Publicar'),
+                            : Text(
+                                _editando ? 'Salvar alterações' : 'Publicar',
+                              ),
                       ),
                     ),
                   ],
