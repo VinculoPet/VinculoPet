@@ -6,6 +6,12 @@
 
 Aplicativo mobile para uma ONG de proteção animal, desenvolvido em **Flutter** com **Firebase** para a disciplina de Computação para Dispositivos Móveis.
 
+## Experimente
+
+- 🌐 **Versão web:** https://vinculopet-9c25a.web.app
+
+> Para instalar o APK, o Android pede para permitir a instalação de fontes desconhecidas.
+
 ## Funcionalidades
 
 ### Área pública
