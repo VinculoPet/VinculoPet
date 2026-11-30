@@ -31,7 +31,7 @@ Aplicativo mobile para uma ONG de proteção animal, desenvolvido em **Flutter**
 
 | Adoção | Detalhe | Notícias |
 |---|---|---|
-| ![](docs/prints/adocao.png) | ![](docs/prints/detalhe.png) | ![](docs/prints/noticias.png) |
+| ![](docs/prints/adocao.png) | ![](docs/prints/detalhes.png) | ![](docs/prints/noticias.png) |
 
 | Doações | Painel admin | Gerenciar animais |
 |---|---|---|
