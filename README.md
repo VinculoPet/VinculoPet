@@ -26,6 +26,7 @@ Aplicativo mobile para uma ONG de proteção animal, desenvolvido em **Flutter**
 - Flutter e Dart
 - Firebase Authentication
 - Cloud Firestore (atualização em tempo real com `snapshots()`)
+- ImageKit (hospedagem das imagens de animais e notícias)
 
 ## Prints
 
@@ -61,13 +62,17 @@ lib/
 
 A segurança é aplicada pelas **regras do Firestore**, e não apenas pela interface do app.
 
+### Imagens
+
+As imagens ficam hospedadas no **ImageKit**, e o Firestore guarda apenas a **URL** de cada uma (campos `fotoUrl` e `imagemUrl`). Essa abordagem evita o limite de tamanho de documentos do Firestore e não exige o plano pago do Firebase Storage. No painel administrativo, o admin cola o link da imagem ao cadastrar um animal ou uma notícia.
+
 ## Como executar
 
 Pré-requisitos: [Flutter SDK](https://flutter.dev) instalado (`flutter doctor` sem erros).
 
 ```bash
 git clone https://github.com/VinculoPet/VinculoPet.git
-cd vinculo_pet
+cd VinculoPet
 flutter pub get
 flutter run
 ```
@@ -83,6 +88,3 @@ Toque no ícone de administrador no canto superior direito.
 
 ## Fluxo de desenvolvimento
 Cada funcionalidade foi desenvolvida em uma branch própria (`feature/...`) e integrada à `main`.
-
-## Autor
-Roberdan Andrade - Analise e Desenvolvimento de Sistemas - FMU
