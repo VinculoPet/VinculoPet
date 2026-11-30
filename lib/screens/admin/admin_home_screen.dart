@@ -6,6 +6,7 @@ import 'admin_animais_screen.dart';
 import 'admin_noticias_screen.dart';
 import 'admin_inscricoes_screen.dart';
 import 'admin_candidaturas_screen.dart';
+import 'admin_mensagens_screen.dart';
 
 class AdminHomeScreen extends StatelessWidget {
   const AdminHomeScreen({super.key});
@@ -78,6 +79,19 @@ class AdminHomeScreen extends StatelessWidget {
                 MaterialPageRoute(
                   builder: (_) => const AdminCandidaturasScreen(),
                 ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.mail),
+              title: const Text('Mensagens recebidas'),
+              subtitle: const Text('Dúvidas enviadas pela aba Contato'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AdminMensagensScreen()),
               ),
             ),
           ),
