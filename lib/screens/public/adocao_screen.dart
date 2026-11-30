@@ -5,6 +5,7 @@ import '../../services/animal_service.dart';
 import '../../widgets/animal_card.dart';
 
 import '../../theme/app_theme.dart';
+import 'animal_detalhe_screen.dart';
 
 class AdocaoScreen extends StatefulWidget {
   const AdocaoScreen({super.key});
@@ -101,7 +102,15 @@ class _AdocaoScreenState extends State<AdocaoScreen> {
                   childAspectRatio: 0.8,
                 ),
                 itemCount: animais.length,
-                itemBuilder: (_, i) => AnimalCard(animal: animais[i]),
+                itemBuilder: (_, i) => AnimalCard(
+                  animal: animais[i],
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => AnimalDetalheScreen(animal: animais[i]),
+                    ),
+                  ),
+                ),
               );
             },
           ),
