@@ -13,7 +13,7 @@ class ContatoScreen extends StatefulWidget {
 
 class _ContatoScreenState extends State<ContatoScreen> {
   static const _contatos = [
-    (icone: Icons.phone, rotulo: 'Telefone', valor: '(11) 95884-7824'),
+    (icone: Icons.phone, rotulo: 'Telefone', valor: '(11) 95884 - 7824'),
     (icone: Icons.email, rotulo: 'E-mail', valor: 'vinculoPet@gmail.com'),
     (icone: Icons.camera_alt, rotulo: 'Instagram', valor: '@VinculoPet'),
     (
