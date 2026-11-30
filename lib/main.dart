@@ -27,7 +27,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Vinculo Pet',
+      title: 'Vínculo Pet',
       theme: AppTheme.light,
       home: const HomeShell(),
     );
