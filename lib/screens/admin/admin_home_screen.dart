@@ -5,6 +5,7 @@ import '../../services/auth_service.dart';
 import 'admin_animais_screen.dart';
 import 'admin_noticias_screen.dart';
 import 'admin_inscricoes_screen.dart';
+import 'admin_candidaturas_screen.dart';
 
 class AdminHomeScreen extends StatelessWidget {
   const AdminHomeScreen({super.key});
@@ -37,6 +38,7 @@ class AdminHomeScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 8),
           Card(
             child: ListTile(
               leading: const Icon(Icons.newspaper),
@@ -49,6 +51,7 @@ class AdminHomeScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 8),
           Card(
             child: ListTile(
               leading: const Icon(Icons.home),
@@ -59,6 +62,21 @@ class AdminHomeScreen extends StatelessWidget {
                 context,
                 MaterialPageRoute(
                   builder: (_) => const AdminInscricoesScreen(),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.favorite),
+              title: const Text('Candidaturas de adoção'),
+              subtitle: const Text('Pessoas interessadas em adotar'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const AdminCandidaturasScreen(),
                 ),
               ),
             ),
