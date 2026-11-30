@@ -39,4 +39,8 @@ class Animal {
     'adotado': adotado,
     'cidade': cidade,
   };
+
+  String get idadeTexto => idadeAnos == 0
+      ? 'Filhote'
+      : '$idadeAnos ${idadeAnos == 1 ? 'ano' : 'anos'}';
 }

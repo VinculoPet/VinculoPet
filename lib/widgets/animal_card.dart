@@ -47,8 +47,7 @@ class AnimalCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '${animal.especie} • ${animal.idadeAnos} '
-                    '${animal.idadeAnos == 1 ? 'ano' : 'anos'}',
+                    '${animal.especie} • ${animal.idadeTexto}',
                     style: tema.textTheme.bodySmall?.copyWith(
                       color: AppColors.verdeEscuro.withValues(alpha: 0.65),
                     ),

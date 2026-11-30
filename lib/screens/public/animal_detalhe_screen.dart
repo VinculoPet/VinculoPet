@@ -53,12 +53,7 @@ class AnimalDetalheScreen extends StatelessWidget {
                 spacing: 8,
                 children: [
                   Chip(label: Text(animal.especie)),
-                  Chip(
-                    label: Text(
-                      '${animal.idadeAnos} '
-                      '${animal.idadeAnos == 1 ? 'ano' : 'anos'}',
-                    ),
-                  ),
+                  Chip(label: Text(animal.idadeTexto)),
                   if (animal.cidade.isNotEmpty)
                     Chip(
                       avatar: const Icon(Icons.location_on, size: 16),
