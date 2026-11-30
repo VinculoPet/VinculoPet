@@ -17,6 +17,7 @@ class _AdocaoScreenState extends State<AdocaoScreen> {
   final _service = AnimalService();
   late final Stream<List<Animal>> _animais$;
   String? _filtro; // null = todos
+  String _busca = '';
 
   @override
   void initState() {
@@ -28,6 +29,20 @@ class _AdocaoScreenState extends State<AdocaoScreen> {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          child: TextField(
+            decoration: const InputDecoration(
+              hintText: 'Buscar novos amigos...',
+              prefixIcon: Icon(Icons.search),
+            ),
+            onChanged: (texto) {
+              setState(() {
+                _busca = texto;
+              });
+            },
+          ),
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           child: Wrap(
@@ -66,6 +81,11 @@ class _AdocaoScreenState extends State<AdocaoScreen> {
               final animais = (snapshot.data ?? [])
                   .where((a) => !a.adotado)
                   .where((a) => _filtro == null || a.especie == _filtro)
+                  .where(
+                    (a) => a.nome.toLowerCase().contains(
+                      _busca.trim().toLowerCase(),
+                    ),
+                  )
                   .toList();
 
               if (animais.isEmpty) {
