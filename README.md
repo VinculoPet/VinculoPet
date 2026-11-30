@@ -10,8 +10,6 @@ Aplicativo mobile para uma ONG de proteção animal, desenvolvido em **Flutter**
 
 - 🌐 **Versão web:** https://vinculopet-9c25a.web.app
 
-> Para instalar o APK, o Android pede para permitir a instalação de fontes desconhecidas.
-
 ## Funcionalidades
 
 ### Área pública
