@@ -4,6 +4,7 @@ import 'screens/public/adocao_screen.dart';
 import 'screens/public/lar_temporario_screen.dart';
 import 'screens/public/doacao_screen.dart';
 import 'screens/public/noticias_screen.dart';
+import 'screens/public/contato_screen.dart';
 
 import 'package:firebase_core/firebase_core.dart';
 
@@ -48,6 +49,7 @@ class _HomeShellState extends State<HomeShell> {
     LarTemporarioScreen(),
     DoacaoScreen(),
     NoticiasScreen(),
+    ContatoScreen(),
   ];
 
   @override
@@ -90,6 +92,7 @@ class _HomeShellState extends State<HomeShell> {
           NavigationDestination(icon: Icon(Icons.home), label: 'Lar Temp.'),
           NavigationDestination(icon: Icon(Icons.favorite), label: 'Doações'),
           NavigationDestination(icon: Icon(Icons.newspaper), label: 'Notícias'),
+          NavigationDestination(icon: Icon(Icons.phone), label: 'Contato'),
         ],
       ),
     );
