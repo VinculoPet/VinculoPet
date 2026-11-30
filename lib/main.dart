@@ -58,16 +58,9 @@ class _HomeShellState extends State<HomeShell> {
       appBar: AppBar(
         title: Row(
           children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: AppColors.laranja,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Icon(Icons.pets, color: Colors.white, size: 20),
-            ),
-            const SizedBox(width: 12),
-            const Text('Vinculo Pet'),
+            Image.asset('assets/images/logo.png', height: 42),
+            const SizedBox(width: 10),
+            const Text('Vínculo Pet'),
           ],
         ),
         actions: [

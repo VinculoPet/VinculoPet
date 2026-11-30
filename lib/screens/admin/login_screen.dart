@@ -76,7 +76,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.admin_panel_settings, size: 64),
+                  Image.asset('assets/images/logo_texto.png', height: 180),
                   const SizedBox(height: 24),
                   TextFormField(
                     controller: _emailCtrl,
