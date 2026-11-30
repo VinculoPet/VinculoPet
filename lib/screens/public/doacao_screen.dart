@@ -9,7 +9,7 @@ class DoacaoScreen extends StatelessWidget {
   // Valores de exemplo: troque pelos reais da sua ONG.
   static const _chavesPix = [
     (tipo: 'CNPJ', valor: '12.345.678/0001-90'),
-    (tipo: 'E-mail', valor: 'contato@suaong.org.br'),
+    (tipo: 'E-mail', valor: 'VinculoPet@gmail.com'),
   ];
   static const _arrecadado = 3200.0;
   static const _meta = 5000.0;
@@ -19,19 +19,19 @@ class DoacaoScreen extends StatelessWidget {
       icone: Icons.restaurant,
       titulo: 'Ração',
       valor: 'R\$ 25',
-      descricao: 'Alimenta um de nossos cães ou gatos por 15 dias inteiros.',
+      descricao: 'Alimenta nossos cães e gatos.',
     ),
     (
       icone: Icons.medical_services,
       titulo: 'Veterinário',
       valor: 'R\$ 50',
-      descricao: 'Ajuda no custo de vacinas, consultas e medicamentos vitais.',
+      descricao: 'Ajuda no custo de vacinas, consultas e medicamentos.',
     ),
     (
       icone: Icons.shield,
       titulo: 'Resgate',
       valor: 'R\$ 100',
-      descricao: 'Financia resgates de animais em situações extremas.',
+      descricao: 'Financia resgates de animais.',
     ),
   ];
 
@@ -54,7 +54,7 @@ class DoacaoScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           children: [
             Text(
-              'Ajude Nossos Peludos',
+              'Ajude Nossos Animais',
               style: tema.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w800,
               ),
