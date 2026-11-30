@@ -82,11 +82,11 @@ class _AdocaoScreenState extends State<AdocaoScreen> {
               final animais = (snapshot.data ?? [])
                   .where((a) => !a.adotado)
                   .where((a) => _filtro == null || a.especie == _filtro)
-                  .where(
-                    (a) => a.nome.toLowerCase().contains(
-                      _busca.trim().toLowerCase(),
-                    ),
-                  )
+                  .where((a) {
+                    final termo = _busca.trim().toLowerCase();
+                    return a.nome.toLowerCase().contains(termo) ||
+                        a.cidade.toLowerCase().contains(termo);
+                  })
                   .toList();
 
               if (animais.isEmpty) {

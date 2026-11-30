@@ -6,6 +6,7 @@ class Animal {
   final String descricao;
   final String fotoUrl;
   final bool adotado;
+  final String cidade;
 
   const Animal({
     required this.id,
@@ -15,6 +16,7 @@ class Animal {
     required this.descricao,
     required this.fotoUrl,
     this.adotado = false,
+    this.cidade = '',
   });
 
   factory Animal.fromMap(String id, Map<String, dynamic> map) => Animal(
@@ -25,6 +27,7 @@ class Animal {
     descricao: map['descricao'] ?? '',
     fotoUrl: map['fotoUrl'] ?? '',
     adotado: map['adotado'] ?? false,
+    cidade: map['cidade'] ?? '',
   );
 
   Map<String, dynamic> toMap() => {
@@ -34,5 +37,6 @@ class Animal {
     'descricao': descricao,
     'fotoUrl': fotoUrl,
     'adotado': adotado,
+    'cidade': cidade,
   };
 }

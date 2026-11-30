@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
 import '../../models/animal.dart';
 import '../../services/animal_service.dart';
 
@@ -20,6 +21,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
   late final TextEditingController _idadeCtrl;
   late final TextEditingController _descCtrl;
   late final TextEditingController _fotoCtrl;
+  late final TextEditingController _cidadeCtrl;
   late String _especie;
   late bool _adotado;
   bool _salvando = false;
@@ -34,6 +36,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
     _idadeCtrl = TextEditingController(text: a?.idadeAnos.toString() ?? '');
     _descCtrl = TextEditingController(text: a?.descricao ?? '');
     _fotoCtrl = TextEditingController(text: a?.fotoUrl ?? '');
+    _cidadeCtrl = TextEditingController(text: a?.cidade ?? '');
     _especie = a?.especie ?? 'Cachorro';
     _adotado = a?.adotado ?? false;
   }
@@ -44,6 +47,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
     _idadeCtrl.dispose();
     _descCtrl.dispose();
     _fotoCtrl.dispose();
+    _cidadeCtrl.dispose();
     super.dispose();
   }
 
@@ -59,6 +63,7 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
       idadeAnos: int.parse(_idadeCtrl.text.trim()),
       descricao: _descCtrl.text.trim(),
       fotoUrl: _fotoCtrl.text.trim(),
+      cidade: _cidadeCtrl.text.trim(),
       adotado: _adotado,
     );
 
@@ -73,18 +78,15 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _salvando = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Erro ao salvar: $e')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Erro ao salvar: $e')));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(_editando ? 'Editar animal' : 'Novo animal'),
-      ),
+      appBar: AppBar(title: Text(_editando ? 'Editar animal' : 'Novo animal')),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 600),
@@ -114,8 +116,9 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
                         border: OutlineInputBorder(),
                       ),
                       items: const ['Cachorro', 'Gato']
-                          .map((e) =>
-                              DropdownMenuItem(value: e, child: Text(e)))
+                          .map(
+                            (e) => DropdownMenuItem(value: e, child: Text(e)),
+                          )
                           .toList(),
                       onChanged: (v) => setState(() => _especie = v!),
                     ),
@@ -135,6 +138,18 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
                         if (n > 30) return 'Idade inválida';
                         return null;
                       },
+                    ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: _cidadeCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Localização',
+                        helperText: 'Ex.: São Paulo, SP',
+                      ),
+                      textInputAction: TextInputAction.next,
+                      validator: (v) => (v == null || v.trim().isEmpty)
+                          ? 'Informe a localização'
+                          : null,
                     ),
                     const SizedBox(height: 12),
                     TextFormField(
@@ -159,8 +174,8 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
                       keyboardType: TextInputType.url,
                       validator: (v) {
                         final url = v?.trim() ?? '';
-                        final valida = Uri.tryParse(url)?.hasAbsolutePath ==
-                                true &&
+                        final valida =
+                            Uri.tryParse(url)?.hasAbsolutePath == true &&
                             url.startsWith('http');
                         return valida ? null : 'Informe uma URL válida';
                       },
@@ -168,8 +183,9 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
                       title: const Text('Já foi adotado'),
-                      subtitle:
-                          const Text('Animais adotados somem da lista pública'),
+                      subtitle: const Text(
+                        'Animais adotados somem da lista pública',
+                      ),
                       value: _adotado,
                       onChanged: (v) => setState(() => _adotado = v),
                     ),
@@ -182,10 +198,13 @@ class _AnimalFormScreenState extends State<AnimalFormScreen> {
                             ? const SizedBox(
                                 height: 20,
                                 width: 20,
-                                child:
-                                    CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
                               )
-                            : Text(_editando ? 'Salvar alterações' : 'Cadastrar'),
+                            : Text(
+                                _editando ? 'Salvar alterações' : 'Cadastrar',
+                              ),
                       ),
                     ),
                   ],

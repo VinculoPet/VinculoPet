@@ -59,6 +59,11 @@ class AnimalDetalheScreen extends StatelessWidget {
                       '${animal.idadeAnos == 1 ? 'ano' : 'anos'}',
                     ),
                   ),
+                  if (animal.cidade.isNotEmpty)
+                    Chip(
+                      avatar: const Icon(Icons.location_on, size: 16),
+                      label: Text(animal.cidade),
+                    ),
                 ],
               ),
               const SizedBox(height: 16),
