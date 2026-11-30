@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+
 import '../../models/animal.dart';
 import '../../theme/app_theme.dart';
+import 'candidatura_form_screen.dart';
 
 class AnimalDetalheScreen extends StatelessWidget {
   final Animal animal;
@@ -29,8 +31,11 @@ class AnimalDetalheScreen extends StatelessWidget {
                     errorBuilder: (_, __, ___) => Container(
                       color: AppColors.verdeClaro,
                       child: const Center(
-                        child: Icon(Icons.pets,
-                            size: 64, color: AppColors.verde),
+                        child: Icon(
+                          Icons.pets,
+                          size: 64,
+                          color: AppColors.verde,
+                        ),
                       ),
                     ),
                   ),
@@ -39,8 +44,9 @@ class AnimalDetalheScreen extends StatelessWidget {
               const SizedBox(height: 16),
               Text(
                 animal.nome,
-                style: tema.textTheme.headlineMedium
-                    ?.copyWith(fontWeight: FontWeight.w800),
+                style: tema.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
               ),
               const SizedBox(height: 8),
               Wrap(
@@ -58,8 +64,9 @@ class AnimalDetalheScreen extends StatelessWidget {
               const SizedBox(height: 16),
               Text(
                 'Sobre ${animal.nome}',
-                style: tema.textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w800),
+                style: tema.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
               ),
               const SizedBox(height: 8),
               Text(animal.descricao, style: tema.textTheme.bodyLarge),
@@ -76,22 +83,17 @@ class AnimalDetalheScreen extends StatelessWidget {
     );
   }
 
-  void _querAdotar(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text('Adotar ${animal.nome}'),
-        content: const Text(
-          'Que bom que você se interessou! Entre em contato com a ONG '
-          'para conversar sobre o processo de adoção responsável.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Fechar'),
-          ),
-        ],
-      ),
+  Future<void> _querAdotar(BuildContext context) async {
+    final enviou = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => CandidaturaFormScreen(animal: animal)),
     );
+    if (enviou == true && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Candidatura enviada! A ONG entrará em contato.'),
+        ),
+      );
+    }
   }
 }
